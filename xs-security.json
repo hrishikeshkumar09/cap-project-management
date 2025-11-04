@@ -1,0 +1,43 @@
+{
+  "xsappname": "my-project-management", 
+  "tenant-mode": "dedicated",
+  "description": "Security profile for Project Management App",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Admin",
+      "description": "Admin role for Project Management App"
+    },
+    {
+      "name": "$XSAPPNAME.ProjectManager",
+      "description": "Project Manager role for Project Management App"
+    },
+    {
+      "name": "$XSAPPNAME.TeamMember",
+      "description": "Team Member role for Project Management App"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "Admin",
+      "description": "Administrator Role",
+      "scope-references": [
+        "$XSAPPNAME.Admin"
+      ]
+    },
+    {
+      "name": "ProjectManager",
+      "description": "Project Manager Role",
+      "scope-references": [
+        "$XSAPPNAME.ProjectManager"
+      ]
+    },
+    {
+      "name": "TeamMember",
+      "description": "Team Member Role",
+      "scope-references": [
+        "$XSAPPNAME.TeamMember"
+      ]
+    }
+  ]
+}

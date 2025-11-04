@@ -1,0 +1,99 @@
+{
+  "name": "my-project-management",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "repository": "<Add your repository here>",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@sap-cloud-sdk/http-client": "^4.1.2",
+    "@sap/cds": "^9",
+    "@sap/xssec": "^4",
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@cap-js/cds-types": "^0.13.0",
+    "@cap-js/sqlite": "^2"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-project-management": "cds watch --open projectmanagement/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/project-management"
+  ],
+  "cds": {
+    "build": {
+      "target": "gen"
+    },
+    "requires": {
+      "auth": {
+        "[production]": {
+          "strategy": "JWT"
+        },
+        "[development]": {
+          "strategy": "mock",
+          "users": {
+            "admin.user@example.com": {
+              "password": "admin",
+              "roles": [
+                "Admin"
+              ]
+            },
+            "pm.john@example.com": {
+              "password": "john",
+              "roles": [
+                "ProjectManager"
+              ]
+            },
+            "tm.jane@example.com": {
+              "password": "jane",
+              "roles": [
+                "TeamMember"
+              ]
+            },
+            "pm.sara@example.com": {
+              "password": "sara",
+              "roles": [
+                "ProjectManager"
+              ]
+            },
+            "liam.williams@example.com": {
+              "password": "williams",
+              "roles": [
+                "TeamMember"
+              ]
+            }
+          }
+        }
+      },
+      "db": {
+        "[production]": {
+          "kind": "hana"
+        },
+        "[development]": {
+          "kind": "sqlite"
+        }
+      },
+      "ExternalCalendarAPI": {
+        "kind": "rest",
+        "[production]": {
+          "credentials": {
+            "destination": "MyCalendarAPIDestination"
+          }
+        },
+        "[development]": {
+          "credentials": {
+            "url": "http://localhost:3002"
+          }
+        }
+      }
+    }
+  }
+}
